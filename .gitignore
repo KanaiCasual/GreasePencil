@@ -1,0 +1,3 @@
+# An update's DLL moved aside
+*.old
+*.old[0-9]*
