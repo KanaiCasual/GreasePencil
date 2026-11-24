@@ -7,7 +7,7 @@ declare_plugin("GreasePencil", {
 	dirName = current_mod_path,
 	displayName = _("GreasePencil"),
 	shortName = "GreasePencil",
-	version = "0.3",
+	version = "0.4",
 	state = "installed",
 	info = _("Draw on your canopy with a grease pencil, as in Heatblur's F-14 and F-4E. On or off: Options > Special > GreasePencil. Bindings: Options > Controls > (your aircraft) > Grease Pencil. Colours and sizes: Saved Games\\DCS\\Config\\GreasePencil.ini."),
 	binaries = {},   -- the hook loads the DLL in bin itself

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4 (in development)
+
+Not released yet. This list grows until it is.
+
+- **Colour picker.** A colour wheel after the swatches opens a picker below the panel's buttons: drag on its field for saturation and brightness and on its rainbow bar for the hue, to draw in any colour. Your colour is remembered, and your crew sees it too.
+
 ## 0.3
 
 The first release.

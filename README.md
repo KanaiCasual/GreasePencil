@@ -30,6 +30,8 @@ The pencil's panel appears in front of you, fixed in the cockpit like a kneeboar
 | On the panel | What it does |
 |---|---|
 | Colour swatches | Pick the colour (and switch back to the pencil) |
+| Colour wheel | Open or close the colour picker, with your own colour in hand |
+| Colour picker | Hold and drag on the field (saturation, brightness) and the rainbow bar (hue) to mix any colour |
 | Pencil, Eraser | Pick what the left button does |
 | The dot | The size of the tool in hand. The mouse wheel changes it |
 | Undo | Take the last stroke off |
@@ -46,7 +48,7 @@ The pencil's panel appears in front of you, fixed in the cockpit like a kneeboar
 
 On a flat screen the mouse cursor is the pencil. In VR the mouse moves the pencil, starting where you're looking.
 
-Your ink lasts for the flight, in that jet: a new mission, another module or another jet starts with a clean canopy.
+Your colour, tool and sizes are remembered between flights. Your ink lasts for the flight, in that jet: a new mission, another module or another jet starts with a clean canopy.
 
 ## Settings
 

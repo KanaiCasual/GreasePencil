@@ -41,6 +41,9 @@ When you open the pencil, its panel appears in front of you, a little below wher
 | On the panel | What it does |
 |---|---|
 | Colour swatches | Pick the colour (and switch back to the pencil) |
+| Colour wheel (after the swatches) | Open or close the colour picker, with your own colour in hand. The middle of the wheel shows your own colour |
+| Colour picker: the field | Hold and drag: saturation left to right, brightness bottom to top. It keeps following while held, off the field too |
+| Colour picker: the rainbow bar | Hold and drag: the hue |
 | Pencil, Eraser | Pick what the left button does |
 | The dot | The size of the tool in hand. The mouse wheel changes it |
 | Undo | Take the last stroke off |
@@ -66,7 +69,9 @@ Where the pencil points, a cursor shows on the glass: a ring the size of the too
 
 The ink looks like grease pencil: see-through wax with a fine grain, and a faint soft shadow round each line.
 
-Your colour, tool and both sizes are kept in `Saved Games\DCS\Config\GreasePencil\pencil.ini`. Your ink lasts for the flight, in that jet: a new mission, another module, or another jet of the same type (another slot, or RAlt+J) starts with a clean canopy.
+The colour picker opens below the buttons; the rest of the panel stays where it is. Your own colour is any colour you set there, kept as hue, saturation and brightness; the line, the cursor and the size dot take it straight away, and `colour picked: #RRGGBB (...)` goes into `dcs.log` when you let go. A swatch puts its colour in hand; opening the picker with the wheel puts yours back.
+
+Your colour (a swatch's, or your own), tool, both sizes and whether the colour picker is open are kept in `Saved Games\DCS\Config\GreasePencil\pencil.ini`. Your ink lasts for the flight, in that jet: a new mission, another module, or another jet of the same type (another slot, or RAlt+J) starts with a clean canopy.
 
 ## Settings
 
@@ -196,6 +201,7 @@ The DCS render integration (`dcs_view.cpp`) is ported from [SonicBoom3D](https:/
   - erase, undo, save and load work
   - RCtrl+G (through the bindings, as DCS's Controls hand them over) opens the pencil and its panel and closes them; so do a mouse button bound to Open / Close, and Esc
   - the panel's buttons: undo, picking a colour, the eraser tool, and close
+  - the colour picker: the wheel opens it below the tools (the rest of the panel where it was) with your own colour in hand; held on its hue bar and dragged, then off it, the hue follows (green), the rest unchanged; held on its field and dragged off past its corner, full saturation and value; the panel not moved and nothing drawn while picking; a line then drawn is that green; the wheel puts it away again
   - the wheel sizes the pencil and the eraser each on its own
   - the wax is see-through, with its shadow round it, one even layer where a stroke's pieces overlap
   - the cursor shows off the glass too
