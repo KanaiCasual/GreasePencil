@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4 (in development)
+## 0.4.1 (in development)
 
 Not released yet. This list grows until it is.
 
