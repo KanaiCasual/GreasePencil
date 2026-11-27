@@ -35,7 +35,7 @@ The pencil's panel appears in front of you, fixed in the cockpit like a kneeboar
 | Pencil, Eraser | Pick what the left button does |
 | Size slider | Drag for the size of the tool in hand. The mouse wheel changes it too |
 | Undo | Take the last stroke off |
-| Bin | Wipe the canopy clean |
+| Bin | Take all your strokes off (in multiplayer, your crewmate's stay) |
 | Grip (six dots) | Hold and drag to move the panel |
 | × | Close the pencil |
 
@@ -75,9 +75,9 @@ Nothing about you is sent.
 
 ## Crew sharing
 
-In multiplayer, everyone aboard one jet shares its canopy's ink: what the pilot draws, the WSO sees on the same glass, and the other way round. Erasing, undo and wipe are shared too.
+In multiplayer, everyone aboard one jet shares its canopy's ink: what the pilot draws, the WSO sees on the same glass, and the other way round. Erasing is shared too. Undo and the bin take off only your own strokes; your crewmate's stay.
 
-- **On a server with the mod installed**, the ink goes through the server itself (TCP port 10312, opened by the server's admin, as for SRS).
+- **On a server with the mod installed**, the ink goes through the server itself (TCP port 33312, opened by the server's admin, as for SRS).
 - **On any other server**, it goes through a relay on Cloudflare, over a secure WebSocket (port 443, like a web page).
 
 Only your jet's unit number and seat, its type and the strokes are sent, and nothing at all in single player. `crew_sharing=0` in `GreasePencil.ini` turns it off.

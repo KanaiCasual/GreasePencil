@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.3 (in development)
+## 0.4.4 (in development)
 
 Not released yet. This list grows until it is.
 
@@ -11,12 +11,14 @@ Not released yet. This list grows until it is.
 - **Server relay on port 33312.** A server's own relay for crews now listens on TCP 33312 by default (was 10312, among the ports DCS servers on one machine take), clear of DCS, LotATC, SRS, Olympus, DCS-gRPC, Tacview and the WebGUI. On a machine with several servers, give each its own `relay_port`. A settings file from 0.3 still says `relay_port=10312`: change it to move.
 - **Each server's players on its own relay.** A player tells the server's relay which mission they're on, and a relay running another (another DCS server on the same machine) turns them away, so they never share ink with a jet on another server.
 - **Advanced logging.** A new box under Options > Special > GreasePencil, off by default. Tick it only to send a bug report: it puts more in `dcs.log` (what DCS draws and why the pencil can or can't draw into it, a trace of every render pass of two frames, the GPU's time, a status line every 10 seconds). Off, none of that work is done.
+- **Clear takes off only your own ink.** In a shared cockpit, the bin clears your strokes and leaves your crewmate's, including what's left of yours after their eraser cut through it. Undo was already yours only. A crewmate still on 0.4.3 or older pressing Clear takes only their own strokes off your canopy.
 
 ### Fixed
 
 - With the pencil open, Alt+Tab away and a click back on DCS left the pencil drawing as if the left button were held, until you pressed Esc holding it.
 - With MSAA on, the pencil and its panel could stay invisible: DCS renders its mirrors between a view and its finished picture, and the pencil took the mirror's camera for the view's and didn't draw.
 - On some PCs, the pencil opened but never showed, on its panel or the glass: soon after a mission started, the mod stopped seeing DCS set up its frames. It now checks its hooks into Direct3D every frame and puts back any that another program undid, and if DCS's frames still go unseen, it logs why.
+- Two stutters gone. Changing the pencil's size or colour no longer holds DCS up for a frame (6 to 9 ms): the setting is saved in the background. A mission's first frame in the cockpit no longer takes 60 to 70 ms longer: the pencil's shaders are now built in the background while you're still in DCS's menus.
 
 ## 0.3
 
