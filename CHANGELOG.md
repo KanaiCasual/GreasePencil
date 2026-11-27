@@ -5,8 +5,12 @@
 Not released yet. This list grows until it is.
 
 - **A new look for the panel.** Rounded and shadowed, laid out on one grid: the swatches and the colour wheel spread across, pencil and eraser as one switch, a size slider whose thumb shows the size and colour, and quieter undo, clear and close buttons (clear and close turn red under the pencil). Rest on a button for its name; buttons give a little as you press them. Crisp at any distance and in VR.
-- **Size slider.** Drag it for the size of the pencil or the eraser, whichever is in hand; the mouse wheel still works.
+- **Size slider.** Drag it for the size of the pencil or the eraser, whichever is in hand; the mouse wheel still works. While you hold the right button to erase, the panel shows the eraser in hand.
 - **Colour picker.** The colour wheel at the end of the swatches opens a picker below the panel's buttons: drag on its field for saturation and brightness and on its rainbow bar for the hue, to draw in any colour. Your colour is remembered, and your crew sees it too.
+
+### Fixed
+
+- With the pencil open, Alt+Tab away and a click back on DCS left the pencil drawing as if the left button were held, until you pressed Esc holding it.
 
 ## 0.3
 

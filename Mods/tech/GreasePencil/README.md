@@ -46,7 +46,7 @@ Rest the pencil on a button for half a second and its name shows above it; movin
 | Colour wheel (the last swatch) | Open or close the colour picker, with your own colour in hand. The middle of the wheel shows your own colour |
 | Colour picker: the field | Hold and drag: saturation left to right, brightness bottom to top. It keeps following while held, off the field too |
 | Colour picker: the rainbow bar | Hold and drag: the hue |
-| Pencil, Eraser | Pick what the left button does (one segmented control: the one in use is blue) |
+| Pencil, Eraser | Pick what the left button does (one segmented control: the one in use is blue). While you hold the right button to erase, it shows the eraser |
 | Size slider | Hold and drag: the size of the tool in hand, thinnest at the left. The thumb grows with it and shows the colour. The mouse wheel changes it too |
 | Undo | Take the last stroke off |
 | Bin | Wipe the canopy clean |
@@ -62,7 +62,7 @@ Rest the pencil on a button for half a second and its name shows above it; movin
 | Wheel | Make the tool in hand bigger or smaller; while you hold the right button, the eraser. The pencil's line and the eraser each keep their own size |
 | `Esc` | Close the pencil. DCS doesn't see it, so its menu stays shut. Press it again for the menu |
 
-While the pencil is open, the left and right buttons, the wheel and `Esc` go to the pencil, not to DCS. When you close it, they work in DCS as normal again. Windows' low-level hooks keep them from DCS. They're set only while the pencil is open, and taken off as it closes, so they can't hold up your mouse anywhere else (outside views included). Windows drops such a hook without a word when it's slow to answer, which can happen in a busy game. So the hooks run at top priority, and they're set again when Windows' key state shows input they missed.
+While the pencil is open, the left and right buttons, the wheel and `Esc` go to the pencil, not to DCS. When you close it, they work in DCS as normal again. Windows' low-level hooks keep them from DCS. They're set only while the pencil is open, and taken off as it closes, so they can't hold up your mouse anywhere else (outside views included). A button's release is kept from DCS only if its press was: the click that brings DCS back to the front after Alt+Tab lands while another window is in front, so it goes through, and so must its release, or Windows would hold the button down and the pencil would draw on its own. Windows drops such a hook without a word when it's slow to answer, which can happen in a busy game. So the hooks run at top priority, and they're set again when Windows' key state shows input they missed.
 
 - **Flat screen:** the mouse cursor is the pencil.
 - **VR:** the mouse moves the pencil. It starts where you're looking. The pencil listens to the mouse and your binding whichever window has the focus, as DCS does in VR.
@@ -206,6 +206,8 @@ The DCS render integration (`dcs_view.cpp`) is ported from [SonicBoom3D](https:/
   - RCtrl+G (through the bindings, as DCS's Controls hand them over) opens the pencil and its panel and closes them; so do a mouse button bound to Open / Close, and Esc
   - the panel's buttons: undo, picking a colour, the eraser tool, and close
   - the size slider: held and dragged past its right end, the pencil at its widest (25 mm); past its left, its thinnest (1 mm); with the eraser picked, the eraser's size alone (60 mm); nothing drawn
+  - the right button held to erase with the pencil in hand: the panel shows the eraser in hand; let go, the pencil
+  - the mouse hook, the pencil open: the click bringing DCS to the front (pressed with another window in front) gets through, press and release; a press in DCS is kept, and so is its release with DCS behind by then
   - the colour picker: the wheel opens it below the tools (the rest of the panel where it was) with your own colour in hand; held on its hue bar and dragged, then off it, the hue follows (green), the rest unchanged; held on its field and dragged off past its corner, full saturation and value; the panel not moved and nothing drawn while picking; a line then drawn is that green; the wheel puts it away again
   - the wheel sizes the pencil and the eraser each on its own
   - the wax is see-through, with its shadow round it, one even layer where a stroke's pieces overlap
