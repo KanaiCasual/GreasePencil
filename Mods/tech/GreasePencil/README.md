@@ -69,6 +69,8 @@ While the pencil is open, the left and right buttons, the wheel and `Esc` go to 
 
 Where the pencil points, a cursor shows on the glass: a ring the size of the tool in hand, four ticks round it and a dot, outlined so it shows against sky and cockpit alike. It's drawn over everything, so it's never lost behind the canopy frame. Off the glass, the ticks still show where the pencil points, greyed. On the panel, it's a ring and a dot.
 
+The pencil keeps off the glass's edges and the frames between its panes (the F-15E's bow between the seats): within 8 mm of one, past half the line's width, it doesn't draw, and its cursor shows greyed as off the glass. However fast you move the mouse, a line never crosses off the glass: where the way from its last point to the pencil leaves the glass, or runs that close to an edge, the line ends and a new one starts where the pencil is. The eraser works right up to the edges.
+
 The ink looks like grease pencil: see-through wax with a fine grain, and a faint soft shadow round each line.
 
 The colour picker opens below the buttons; the rest of the panel stays where it is. Your own colour is any colour you set there, kept as hue, saturation and brightness; the line, the cursor and the size dot take it straight away, and `colour picked: #RRGGBB (...)` goes into `dcs.log` when you let go. A swatch puts its colour in hand; opening the picker with the wheel puts yours back.
@@ -83,6 +85,7 @@ Your colour (a swatch's, or your own), tool, both sizes and whether the colour p
 
 - the colours on the panel (up to 8)
 - how bright the ink is at night
+- how far the pencil keeps off the glass's edges (`edge_mm` under `[ink]`, 8 by default; add it to a settings file from an older version)
 - in VR, how fast the mouse moves the pencil
 - under `[multiplayer]`: crew sharing on or off (`crew_sharing`), and on a server, its relay's port (`relay_port`, 10312 by default)
 
@@ -210,6 +213,7 @@ The DCS render integration (`dcs_view.cpp`) is ported from [SonicBoom3D](https:/
   - the mouse hook, the pencil open: the click bringing DCS to the front (pressed with another window in front) gets through, press and release; a press in DCS is kept, and so is its release with DCS behind by then
   - the colour picker: the wheel opens it below the tools (the rest of the panel where it was) with your own colour in hand; held on its hue bar and dragged, then off it, the hue follows (green), the rest unchanged; held on its field and dragged off past its corner, full saturation and value; the panel not moved and nothing drawn while picking; a line then drawn is that green; the wheel puts it away again
   - the wheel sizes the pencil and the eraser each on its own
+  - the glass's edges: looking down at the F-16's canopy rail, a line swept fast down past the edge stops short of it (the pencil keeps 8 mm off it, past half the line's width); the F-15E's two panes, scanned along the top of the canopy, have the frame between them as an edge, and a line from one pane to the other ends at the frame while one along a pane runs on
   - the wax is see-through, with its shadow round it, one even layer where a stroke's pieces overlap
   - the cursor shows off the glass too
   - the panel moves when held by its handle, and stays put
