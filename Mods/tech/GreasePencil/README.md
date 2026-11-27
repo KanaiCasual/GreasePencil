@@ -34,21 +34,23 @@ DCS's controls live in the main menu's Lua state, not in the hooks' state. The D
 
 ### The panel
 
-When you open the pencil, its panel appears in front of you, a little below where you were looking. It stays fixed in the cockpit, like a kneeboard, so you can look around and draw anywhere on the glass. To move it, hold the left button on its move handle (beside ×) or anywhere between its buttons, and drag. It stays where you put it, closed and opened again, until the flight ends.
+When you open the pencil, its panel appears in front of you, a little below where you were looking. It stays fixed in the cockpit, like a kneeboard, so you can look around and draw anywhere on the glass. To move it, hold the left button on its grip (the six dots beside ×), its title or anywhere between its buttons, and drag. It stays where you put it, closed and opened again, until the flight ends.
 
-![The panel](docs/panel.png)
+Rest the pencil on a button for half a second and its name shows above it; moving on to the next one shows that one's at once. Buttons give a little as you press them.
+
+![The panel](docs/panel.png) ![The panel with the colour picker open](docs/panel_picker.png)
 
 | On the panel | What it does |
 |---|---|
 | Colour swatches | Pick the colour (and switch back to the pencil) |
-| Colour wheel (after the swatches) | Open or close the colour picker, with your own colour in hand. The middle of the wheel shows your own colour |
+| Colour wheel (the last swatch) | Open or close the colour picker, with your own colour in hand. The middle of the wheel shows your own colour |
 | Colour picker: the field | Hold and drag: saturation left to right, brightness bottom to top. It keeps following while held, off the field too |
 | Colour picker: the rainbow bar | Hold and drag: the hue |
-| Pencil, Eraser | Pick what the left button does |
-| The dot | The size of the tool in hand. The mouse wheel changes it |
+| Pencil, Eraser | Pick what the left button does (one segmented control: the one in use is blue) |
+| Size slider | Hold and drag: the size of the tool in hand, thinnest at the left. The thumb grows with it and shows the colour. The mouse wheel changes it too |
 | Undo | Take the last stroke off |
 | Bin | Wipe the canopy clean |
-| Move handle | Hold and drag to move the panel |
+| Grip (six dots) | Hold and drag to move the panel |
 | × | Close the pencil |
 
 ### The mouse
@@ -175,6 +177,8 @@ Search `Saved Games\DCS\Logs\dcs.log` for `GREASEPENCIL`:
    - a unit's ink is cleared when someone joins it with nobody else aboard (a fresh jet), and forgotten when its last member leaves; 2000 strokes and 64 members a unit; frames over 256 KiB close the connection (1009). On joining, strokes you have that the relay hasn't are sent.
    - after 60 s sending nothing, the DLL sends a ping. Cloudflare kept connections open with nothing sent either way for the 20 minutes measured, so the ping doesn't hold the link: it's how a dead one (a dropped network, a router's expired mapping) gets noticed, its send failing, and the DLL connects again. That's one message a minute per idle player: the Cloudflare relay answers it without waking, and bills it as 1/20 of a request.
 
+The panel (`panel.cpp`) is a mesh of quads in the jet's frame, rebuilt at each Present. Its shapes are worked out per pixel by `psUi`, each quad carrying its shape's half size, corner radius and ring width: rounded rectangles and circles with a one-pixel anti-aliased edge however near or far the panel is, rings, soft shadows, the colour picker's field and hue bar in exact HSV, and the hue ring of the colour wheel. Icons (Segoe Fluent Icons, or Segoe MDL2 Assets on Windows 10) and the words of the title and tooltips are drawn into a small atlas with GDI as the DLL starts.
+
 The DCS render integration (`dcs_view.cpp`) is ported from [SonicBoom3D](https://github.com/KanaiCasual/SonicBoom3D). It uses MinHook detours instead of patching Direct3D's method tables, so it runs alongside SonicBoom3D without either one calling back into itself. Direct3D swaps the functions in its context's method table back and forth at runtime (two sets of its own, some slots at a time). So at each Present the DLL checks the slots it follows and detours any function new to a slot, each with a detour of its own that calls on to its own original. A call that passes through two of its detours is followed once. DCS records most of its draws on deferred contexts, whose methods are other functions again: a deferred context of the DLL's own shows where they are, and their draw functions are detoured too. The glass's copy then runs on DCS's recording thread, in its command list, so it plays back in order with the draw.
 
 ## Adding an aircraft
@@ -201,6 +205,7 @@ The DCS render integration (`dcs_view.cpp`) is ported from [SonicBoom3D](https:/
   - erase, undo, save and load work
   - RCtrl+G (through the bindings, as DCS's Controls hand them over) opens the pencil and its panel and closes them; so do a mouse button bound to Open / Close, and Esc
   - the panel's buttons: undo, picking a colour, the eraser tool, and close
+  - the size slider: held and dragged past its right end, the pencil at its widest (25 mm); past its left, its thinnest (1 mm); with the eraser picked, the eraser's size alone (60 mm); nothing drawn
   - the colour picker: the wheel opens it below the tools (the rest of the panel where it was) with your own colour in hand; held on its hue bar and dragged, then off it, the hue follows (green), the rest unchanged; held on its field and dragged off past its corner, full saturation and value; the panel not moved and nothing drawn while picking; a line then drawn is that green; the wheel puts it away again
   - the wheel sizes the pencil and the eraser each on its own
   - the wax is see-through, with its shadow round it, one even layer where a stroke's pieces overlap

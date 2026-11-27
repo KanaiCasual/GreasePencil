@@ -4,7 +4,9 @@
 
 Not released yet. This list grows until it is.
 
-- **Colour picker.** A colour wheel after the swatches opens a picker below the panel's buttons: drag on its field for saturation and brightness and on its rainbow bar for the hue, to draw in any colour. Your colour is remembered, and your crew sees it too.
+- **A new look for the panel.** Rounded and shadowed, laid out on one grid: the swatches and the colour wheel spread across, pencil and eraser as one switch, a size slider whose thumb shows the size and colour, and quieter undo, clear and close buttons (clear and close turn red under the pencil). Rest on a button for its name; buttons give a little as you press them. Crisp at any distance and in VR.
+- **Size slider.** Drag it for the size of the pencil or the eraser, whichever is in hand; the mouse wheel still works.
+- **Colour picker.** The colour wheel at the end of the swatches opens a picker below the panel's buttons: drag on its field for saturation and brightness and on its rainbow bar for the hue, to draw in any colour. Your colour is remembered, and your crew sees it too.
 
 ## 0.3
 

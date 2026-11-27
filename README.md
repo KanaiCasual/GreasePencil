@@ -23,9 +23,9 @@ After that, the mod keeps itself up to date (see Updates).
 
 Sit in the cockpit of a supported jet and press **RCtrl+G**. To bind it to something else: **Options > Controls > (your aircraft) > Grease Pencil > Grease Pencil - Open / Close**. Any key, mouse button, or HOTAS button or hat works, with modifiers. Binding another key doesn't take RCtrl+G off it: clear RCtrl+G in that row too if you don't want it.
 
-The pencil's panel appears in front of you, fixed in the cockpit like a kneeboard. Drag it by its move handle (beside ×) to put it somewhere else.
+The pencil's panel appears in front of you, fixed in the cockpit like a kneeboard. Drag it by its grip (the six dots beside ×) or its title to put it somewhere else. Rest on a button to see its name.
 
-![The panel](images/panel.png)
+![The panel](images/panel.png) ![The panel with the colour picker open](images/panel_picker.png)
 
 | On the panel | What it does |
 |---|---|
@@ -33,10 +33,10 @@ The pencil's panel appears in front of you, fixed in the cockpit like a kneeboar
 | Colour wheel | Open or close the colour picker, with your own colour in hand |
 | Colour picker | Hold and drag on the field (saturation, brightness) and the rainbow bar (hue) to mix any colour |
 | Pencil, Eraser | Pick what the left button does |
-| The dot | The size of the tool in hand. The mouse wheel changes it |
+| Size slider | Drag for the size of the tool in hand. The mouse wheel changes it too |
 | Undo | Take the last stroke off |
 | Bin | Wipe the canopy clean |
-| Move handle | Hold and drag to move the panel |
+| Grip (six dots) | Hold and drag to move the panel |
 | × | Close the pencil |
 
 | While the pencil is open | What it does |
