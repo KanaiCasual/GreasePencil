@@ -1,9 +1,10 @@
 # Changelog
 
-## 0.4.5 (in development)
+## 1.0 (in development)
 
 Not released yet. This list grows until it is.
 
+- **Your ink from any outside view.** Your own ink now also shows from outside cameras the pencil used to turn away, placed where DCS draws your jet.
 - **A new look for the panel.** Rounded and shadowed, laid out on one grid: the swatches and the colour wheel spread across, pencil and eraser as one switch, a size slider whose thumb shows the size and colour, and quieter undo, clear and close buttons (clear and close turn red under the pencil). Rest on a button for its name; buttons give a little as you press them. Crisp at any distance and in VR.
 - **Size slider.** Drag it for the size of the pencil or the eraser, whichever is in hand; the mouse wheel still works. While you hold the right button to erase, the panel shows the eraser in hand.
 - **Colour picker.** The colour wheel at the end of the swatches opens a picker below the panel's buttons: drag on its field for saturation and brightness and on its rainbow bar for the hue, to draw in any colour. Your colour is remembered, and your crew sees it too.
@@ -20,6 +21,7 @@ Not released yet. This list grows until it is.
 - With MSAA on, the pencil and its panel could stay invisible: DCS renders its mirrors between a view and its finished picture, and the pencil took the mirror's camera for the view's and didn't draw.
 - On some PCs, the pencil opened but never showed, on its panel or the glass: soon after a mission started, the mod stopped seeing DCS set up its frames. It now checks its hooks into Direct3D every frame and puts back any that another program undid, and if DCS's frames still go unseen, it logs why.
 - Two stutters gone. Changing the pencil's size or colour no longer holds DCS up for a frame (6 to 9 ms): the setting is saved in the background. A mission's first frame in the cockpit no longer takes 60 to 70 ms longer: the pencil's shaders are now built in the background while you're still in DCS's menus.
+- Near another jet of your type, your ink could jump onto that jet for a few frames: DCS draws both with the same parts, and the pencil followed whichever was drawn last. It now follows the one where your jet is.
 
 ## 0.3
 
