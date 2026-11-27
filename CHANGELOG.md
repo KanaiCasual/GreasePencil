@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.4 (in development)
+## 0.4.5 (in development)
 
 Not released yet. This list grows until it is.
 
@@ -15,6 +15,7 @@ Not released yet. This list grows until it is.
 
 ### Fixed
 
+- Flying a two-seat jet alone and switching seats, the panel stayed by the seat you'd left (once you'd moved it, at the place you put it). It now goes with you: in front of you in the other seat, or where you last put it in that seat.
 - With the pencil open, Alt+Tab away and a click back on DCS left the pencil drawing as if the left button were held, until you pressed Esc holding it.
 - With MSAA on, the pencil and its panel could stay invisible: DCS renders its mirrors between a view and its finished picture, and the pencil took the mirror's camera for the view's and didn't draw.
 - On some PCs, the pencil opened but never showed, on its panel or the glass: soon after a mission started, the mod stopped seeing DCS set up its frames. It now checks its hooks into Direct3D every frame and puts back any that another program undid, and if DCS's frames still go unseen, it logs why.

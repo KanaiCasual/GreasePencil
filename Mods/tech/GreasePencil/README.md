@@ -34,7 +34,7 @@ DCS's controls live in the main menu's Lua state, not in the hooks' state. The D
 
 ### The panel
 
-When you open the pencil, its panel appears in front of you, a little below where you were looking. It stays fixed in the cockpit, like a kneeboard, so you can look around and draw anywhere on the glass. To move it, hold the left button on its grip (the six dots beside ×), its title or anywhere between its buttons, and drag. It stays where you put it, closed and opened again, until the flight ends.
+When you open the pencil, its panel appears in front of you, a little below where you were looking. It stays fixed in the cockpit, like a kneeboard, so you can look around and draw anywhere on the glass. To move it, hold the left button on its grip (the six dots beside ×), its title or anywhere between its buttons, and drag. It stays where you put it, closed and opened again, until the flight ends. Flying a two-seat jet alone and switching seats, the panel goes with you: in front of you in the other seat, or where you last put it in that seat.
 
 Rest the pencil on a button for half a second and its name shows above it; moving on to the next one shows that one's at once. Buttons give a little as you press them.
 
@@ -137,7 +137,7 @@ Search `Saved Games\DCS\Logs\dcs.log` for `GREASEPENCIL`:
 - `update check: asking GitHub (this is 0.3)`, then `update check: 0.3 is the latest`, `... is out (this is 0.3), shown in the main menu`, or why it couldn't ask (`no release found (the server answered 404: ...)` while the release repository is private).
 - `Controls entries: waiting for DCS's controls` appears at startup. When the mission starts, `Controls entries added under Grease Pencil` should follow. If the entry couldn't be added, the line says why, and only RCtrl+G works.
 - `canopy for F-16C_50 loaded` appears when you get into a supported jet, followed by `N binding(s) for F-16C_50 from Options > Controls: toggle RCtrl+G; toggle JOY_BTN5 (stick name)...`, listing what opens and closes the pencil (`none` if nothing does), and again whenever you save new ones. If it says `the default key` instead, your saved controls haven't been read yet.
-- `pencil opened: its panel 0.33 m in front of you` (or `where you left it`) and `pencil closed` each time.
+- `pencil opened: its panel 0.33 m in front of you` (or `where you left it`) and `pencil closed` each time. `seat 1 to seat 2: the panel goes with you` when you switch seats (`, where you left it in that seat` if you'd moved it there).
 - `Open / Close pressed, but ...` says why a press was ignored: DCS's window not in front (flat screen), or your head too far from the seat's eye point (more than 0.8 m: an outside view, say), with the distance.
 - `the picture is drawn N simulation frame(s) behind Lua`: DCS's simulation runs ahead of the camera Lua reads, so at speed the jet Lua reads is metres ahead. The DLL finds your head's place in the jet from the camera and the jet some frames back. One frame back is the default. Above 60 m/s in the cockpit, it measures which lag puts your head on the seat, as SonicBoom3D does, and this line says when that changes. When Lua's steps come unevenly, the lag that keeps your head where it was is taken instead.
 - `pencil opened, but the hook hasn't sent your jet and head lately` means the DLL heard you but has nothing to place the panel by.
@@ -217,6 +217,7 @@ The DCS render integration (`dcs_view.cpp`) is ported from [SonicBoom3D](https:/
   - RCtrl+G (through the bindings, as DCS's Controls hand them over) opens the pencil and its panel and closes them; so do a mouse button bound to Open / Close, and Esc
   - the panel's buttons: undo, picking a colour, the eraser tool, and close
   - the size slider: held and dragged past its right end, the pencil at its widest (25 mm); past its left, its thinnest (1 mm); with the eraser picked, the eraser's size alone (60 mm); nothing drawn
+  - a single pilot in the F-15E switching seats with the pencil open: the panel in front of them in the back seat as it was in the front; moved there, where they left it when they're back, the front seat's in front
   - the right button held to erase with the pencil in hand: the panel shows the eraser in hand; let go, the pencil
   - the mouse hook, the pencil open: the click bringing DCS to the front (pressed with another window in front) gets through, press and release; a press in DCS is kept, and so is its release with DCS behind by then
   - Advanced logging: off by default, nothing about DCS's pictures in the log; ticked, the picture drawn into logged, and a pass trace with the view's HDR pass kept and its picture drawn into

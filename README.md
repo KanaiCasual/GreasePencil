@@ -23,7 +23,7 @@ After that, the mod keeps itself up to date (see Updates).
 
 Sit in the cockpit of a supported jet and press **RCtrl+G**. To bind it to something else: **Options > Controls > (your aircraft) > Grease Pencil > Grease Pencil - Open / Close**. Any key, mouse button, or HOTAS button or hat works, with modifiers. Binding another key doesn't take RCtrl+G off it: clear RCtrl+G in that row too if you don't want it.
 
-The pencil's panel appears in front of you, fixed in the cockpit like a kneeboard. Drag it by its grip (the six dots beside ×) or its title to put it somewhere else. Rest on a button to see its name.
+The pencil's panel appears in front of you, fixed in the cockpit like a kneeboard. Drag it by its grip (the six dots beside ×) or its title to put it somewhere else. Rest on a button to see its name. Flying a two-seat jet alone, the panel follows you when you switch seats.
 
 ![The panel](images/panel.png) ![The panel with the colour picker open](images/panel_picker.png)
 
