@@ -10,10 +10,12 @@ Not released yet. This list grows until it is.
 - **Keeps off the glass's edges.** The pencil doesn't draw within 8 mm of the glass's edges or of the frames between its panes (the F-15E's bow), and a fast flick of the mouse can no longer carry a line off the glass or across a frame: the line ends there and a new one starts. `edge_mm` in `GreasePencil.ini` sets the margin.
 - **Server relay on port 33312.** A server's own relay for crews now listens on TCP 33312 by default (was 10312, among the ports DCS servers on one machine take), clear of DCS, LotATC, SRS, Olympus, DCS-gRPC, Tacview and the WebGUI. On a machine with several servers, give each its own `relay_port`. A settings file from 0.3 still says `relay_port=10312`: change it to move.
 - **Each server's players on its own relay.** A player tells the server's relay which mission they're on, and a relay running another (another DCS server on the same machine) turns them away, so they never share ink with a jet on another server.
+- **Advanced logging.** A new box under Options > Special > GreasePencil, off by default. Tick it only to send a bug report: it puts more in `dcs.log` (what DCS draws and why the pencil can or can't draw into it, the GPU's time, a status line every 10 seconds). Off, none of that work is done.
 
 ### Fixed
 
 - With the pencil open, Alt+Tab away and a click back on DCS left the pencil drawing as if the left button were held, until you pressed Esc holding it.
+- With MSAA on, the pencil and its panel could stay invisible: DCS renders its mirrors between a view and its finished picture, and the pencil took the mirror's camera for the view's and didn't draw.
 
 ## 0.3
 

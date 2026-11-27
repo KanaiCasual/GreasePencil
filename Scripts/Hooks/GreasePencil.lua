@@ -28,19 +28,30 @@ local function say(msg)
 	log.write("GREASEPENCIL", log.INFO, msg)
 end
 
--- Options > Special > GreasePencil: on unless it's been unticked there (or the page can't be read).
+-- Options > Special > GreasePencil: on unless it's been unticked there (or the page can't be read); Advanced logging
+-- off unless ticked.
 local hasOptions, OptionsData = pcall(require, "Options.Data")
-local enabled = nil   -- as last handed to the DLL
+local enabled, advanced = nil, false   -- as last handed to the DLL
 
-local function readEnabled()
-	if not hasOptions then return true end
-	local ok, v = pcall(OptionsData.getPlugin, "GreasePencil", "enabled")
-	return not (ok and v == false)
+local function readOption(name)
+	if not hasOptions then return nil end
+	local ok, v = pcall(OptionsData.getPlugin, "GreasePencil", name)
+	if not ok then return nil end
+	return v
 end
 
--- Hands the DLL the page's setting when it changes; whether it's on.
+-- The status line in dcs.log: every 2 minutes, every 10 s with Advanced logging on.
+local function statusEvery() return advanced and 10 or 120 end
+
+-- Hands the DLL the page's settings when they change; whether it's on.
 local function checkEnabled()
-	local on = readEnabled()
+	local adv = readOption("advancedLogging") == true
+	if adv ~= advanced then
+		advanced = adv
+		GP.logging(adv)
+		if nextStatus then nextStatus = math.min(nextStatus, Sim.getRealTime() + statusEvery()) end
+	end
+	local on = readOption("enabled") ~= false
 	if on ~= enabled then
 		enabled = on
 		GP.enable(on)
@@ -178,7 +189,7 @@ function cb.onSimulationFrame()
 		say("crew sharing error: " .. tostring(err2))
 	end
 	if nextStatus and Sim.getRealTime() >= nextStatus then
-		nextStatus = Sim.getRealTime() + 120
+		nextStatus = Sim.getRealTime() + statusEvery()
 		say(GP.status())
 	end
 end

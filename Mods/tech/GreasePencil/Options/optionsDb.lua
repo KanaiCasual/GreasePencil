@@ -8,6 +8,7 @@ local DIR = (type(modulelocation) == "string" and modulelocation:gsub("[\\/]+$",
 
 return {
 	enabled = DbOption.new():setValue(true):checkbox(),
+	advancedLogging = DbOption.new():setValue(false):checkbox(),
 	callbackOnShowDialog = function(container)
 		-- Which GreasePencil this is, at the right of the title: entry.lua's version, the one the update check goes by.
 		local f = io.open(DIR .. "entry.lua", "rb")

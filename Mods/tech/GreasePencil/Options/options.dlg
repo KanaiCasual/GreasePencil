@@ -1,5 +1,6 @@
 -- GreasePencil's page under Options > Special. Each setting's widget is named after it (optionsDb.lua) plus what DCS
--- binds it as (MissionEditor/modules/Options/TabViewBase.lua): enabledCheckbox is "enabled".
+-- binds it as (MissionEditor/modules/Options/TabViewBase.lua): enabledCheckbox is "enabled", advancedLoggingCheckbox
+-- "advancedLogging".
 
 local TitleSkin = { ["params"] = { ["name"] = "staticOptionsTitleSkin" },
 	["states"] = { ["released"] = { [1] = { ["text"] = { ["horzAlign"] = { ["type"] = "min" } } } } } }
@@ -63,6 +64,33 @@ dialog = {
 						["visible"] = true,
 						["zindex"] = 0,
 						["tabOrder"] = 3,
+					},
+					["skin"] = HelpSkin,
+					["type"] = "Static",
+				},
+				["advancedLoggingCheckbox"] = {
+					["params"] = {
+						["bounds"] = { ["x"] = 56, ["y"] = 190, ["w"] = 400, ["h"] = 24 },
+						["enabled"] = true,
+						["text"] = "$GP_ADVANCED_LOGGING",
+						["state"] = false,
+						["tooltip"] = "",
+						["visible"] = true,
+						["zindex"] = 0,
+						["tabOrder"] = 4,
+					},
+					["skin"] = CheckBoxSkin,
+					["type"] = "CheckBox",
+				},
+				["gpAdvancedNote"] = {
+					["params"] = {
+						["bounds"] = { ["x"] = 56, ["y"] = 222, ["w"] = 430, ["h"] = 60 },
+						["enabled"] = true,
+						["text"] = "$GP_ADVANCED_LOGGING_HELP",
+						["tooltip"] = "",
+						["visible"] = true,
+						["zindex"] = 0,
+						["tabOrder"] = 5,
 					},
 					["skin"] = HelpSkin,
 					["type"] = "Static",
