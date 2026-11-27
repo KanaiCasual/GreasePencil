@@ -21,7 +21,7 @@ local Controls, bindingsStamp, nextBindings = nil, nil, 0   -- controls.lua; whe
 -- Crew sharing in multiplayer: a server with the mod runs a relay for its crews (on relay_port in
 -- Config\GreasePencil.ini); players find it at the server's own address. One on another port than the default
 -- says so in chat to each player who joins, as SRS does ("GreasePencil Running on <port>").
-local DEFAULT_RELAY_PORT = 10312
+local DEFAULT_RELAY_PORT = 33312
 local servingPort, announcedPort, nextRelay = nil, 0, 0
 
 local function say(msg)

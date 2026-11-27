@@ -8,6 +8,8 @@ Not released yet. This list grows until it is.
 - **Size slider.** Drag it for the size of the pencil or the eraser, whichever is in hand; the mouse wheel still works. While you hold the right button to erase, the panel shows the eraser in hand.
 - **Colour picker.** The colour wheel at the end of the swatches opens a picker below the panel's buttons: drag on its field for saturation and brightness and on its rainbow bar for the hue, to draw in any colour. Your colour is remembered, and your crew sees it too.
 - **Keeps off the glass's edges.** The pencil doesn't draw within 8 mm of the glass's edges or of the frames between its panes (the F-15E's bow), and a fast flick of the mouse can no longer carry a line off the glass or across a frame: the line ends there and a new one starts. `edge_mm` in `GreasePencil.ini` sets the margin.
+- **Server relay on port 33312.** A server's own relay for crews now listens on TCP 33312 by default (was 10312, among the ports DCS servers on one machine take), clear of DCS, LotATC, SRS, Olympus, DCS-gRPC, Tacview and the WebGUI. On a machine with several servers, give each its own `relay_port`. A settings file from 0.3 still says `relay_port=10312`: change it to move.
+- **Each server's players on its own relay.** A player tells the server's relay which mission they're on, and a relay running another (another DCS server on the same machine) turns them away, so they never share ink with a jet on another server.
 
 ### Fixed
 
