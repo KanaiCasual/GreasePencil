@@ -1,8 +1,6 @@
 # Changelog
 
-## 1.0 (in development)
-
-Not released yet. This list grows until it is.
+## 1.0
 
 - **Your ink from any outside view.** Your own ink now also shows from outside cameras the pencil used to turn away, placed where DCS draws your jet.
 - **A new look for the panel.** Rounded and shadowed, laid out on one grid: the swatches and the colour wheel spread across, pencil and eraser as one switch, a size slider whose thumb shows the size and colour, and quieter undo, clear and close buttons (clear and close turn red under the pencil). Rest on a button for its name; buttons give a little as you press them. Crisp at any distance and in VR.
