@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.1
+
+A hotfix.
+
+### Fixed
+
+- With some other mods installed, the pencil wouldn't open at all in any jet, though its binding was set. One that ships its own `DINPUT8.dll` next to `DCS.exe` took over the pencil's hooks into DCS's frames as a mission started, and the pencil stopped seeing them. The pencil now notices, puts its hooks back, and works alongside it.
+- When another program takes over the pencil's hooks, `dcs.log` now names it by its full path, and its product, version and company where its file says them.
+
 ## 1.0
 
 - **Your ink from any outside view.** Your own ink now also shows from outside cameras the pencil used to turn away, placed where DCS draws your jet.
